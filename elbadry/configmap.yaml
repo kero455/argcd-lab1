@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: elbadry-config
+  namespace: elbadry
+data:
+  APP_NAME: "Elbadry GitOps App"
+  ENVIRONMENT: "production"

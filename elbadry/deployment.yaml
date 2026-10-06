@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: elbadry-app
+  namespace: elbadry
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: elbadry-app
+  template:
+    metadata:
+      labels:
+        app: elbadry-app
+    spec:
+      containers:
+        - name: elbadry-app
+          image: nginx:latest
+          ports:
+            - containerPort: 80
+          envFrom:
+            - configMapRef:
+                name: elbadry-config
